@@ -1,0 +1,257 @@
+{
+  "et_prime": {
+    "id": "et_prime",
+    "title": "ET Prime",
+    "category": "subscription",
+    "description": "India's most trusted premium business journalism. Get unlimited access to exclusive investigative stories, 4000+ stock analysis reports, Big Bull Portfolio tracker, ET ePaper, ET Wealth weekly, and an ad-free experience. Includes Stock Analyzer, daily Investment Ideas, and TOI+ access.",
+    "price": "₹2,599 / 6 months (+ 6 free)",
+    "annual_price": "₹3,899 / year (+ 1 free)",
+    "highlights": [
+      "4000+ Stock Reports Plus exclusively for traders",
+      "Big Bull Portfolio — track what market legends invest in",
+      "ET Wealth weekly magazine on personal finance",
+      "Ad-minimal reading on all devices",
+      "TOI+ and TimesPrime perks included"
+    ],
+    "best_for": ["traders", "investors", "executives", "high net worth individuals"],
+    "link": "https://economictimes.indiatimes.com/prime",
+    "badge": "Most Popular"
+  },
+
+  "et_markets": {
+    "id": "et_markets",
+    "title": "ET Markets",
+    "category": "tools",
+    "description": "Live BSE/NSE market data, advanced charting, F&O analytics, IPO tracker, mutual fund screener, SIP calculator, derivative tools, real-time portfolio tracker, and Sensex/Nifty futures. The essential dashboard for every serious equity investor in India.",
+    "price": "Free (with ET Prime for premium features)",
+    "highlights": [
+      "Live intraday charts with 50+ technical indicators",
+      "Futures & Options open interest and analytics",
+      "IPO grey market premium tracker",
+      "Mutual fund peer comparison and ranking",
+      "Integrated watchlists across NSE and BSE"
+    ],
+    "best_for": ["active traders", "equity investors", "day traders", "F&O traders"],
+    "link": "https://economictimes.indiatimes.com/markets",
+    "badge": null
+  },
+
+  "et_wealth": {
+    "id": "et_wealth",
+    "title": "ET Wealth",
+    "category": "media",
+    "description": "India's most widely read personal finance magazine, published weekly. Covers tax planning, insurance, retirement, home loans, SIPs, and smart spending. Gets delivered digitally with every ET Prime subscription.",
+    "price": "Included with ET Prime",
+    "highlights": [
+      "Weekly personal finance insights and strategies",
+      "Tax planning guides updated after every budget",
+      "Mutual fund and insurance comparison tables",
+      "Real estate investment analysis",
+      "Retirement and early retirement roadmaps"
+    ],
+    "best_for": ["salaried professionals", "retirees", "tax planners", "families"],
+    "link": "https://economictimes.indiatimes.com/wealth",
+    "badge": null
+  },
+
+  "et_corporate_events": {
+    "id": "et_corporate_events",
+    "title": "ET Corporate Events",
+    "category": "event",
+    "description": "India's most prestigious business summits and conferences. Includes the Global Business Summit, ET Awards for Corporate Excellence, ET MSME Awards, Startup Awards, ET Startup Summit, and CEO Roundtables. Network with India Inc's top 1%.",
+    "price": "Varies by event (delegates: ₹25,000–₹1,50,000+)",
+    "highlights": [
+      "Global Business Summit — India's Davos equivalent",
+      "ET Awards — India's most coveted corporate honor",
+      "ET Startup Summit — India's top startup conference",
+      "ET MSME Awards for small business leaders",
+      "Exclusive networking with CXOs, ministers, industrialists"
+    ],
+    "best_for": ["CEOs", "entrepreneurs", "startup founders", "corporate executives", "NRIs"],
+    "link": "https://events.economictimes.com/",
+    "badge": "Premium"
+  },
+
+  "et_now": {
+    "id": "et_now",
+    "title": "ET Now",
+    "category": "media",
+    "description": "India's #1 business news channel with live market coverage from 9 AM to market close, plus breaking business news 24×7. Available on TV and the ET Now app. Features ET Now Swadesh for Hindi-language finance content.",
+    "price": "Free (available on cable and app)",
+    "highlights": [
+      "Live market open/close bell coverage every trading day",
+      "Expert panel debates on economy and sectors",
+      "ET Now Swadesh — premier Hindi business news",
+      "Available on Hotstar, JioCinema, and the ET app",
+      "Breaking news alerts and exclusive CEO interviews"
+    ],
+    "best_for": ["daily news readers", "investors", "business professionals", "Hindi-speaking users"],
+    "link": "https://etnow.com/",
+    "badge": null
+  },
+
+  "et_financial_services": {
+    "id": "et_financial_services",
+    "title": "ET Financial Services",
+    "category": "financial_services",
+    "description": "Your one-stop financial supermarket — invest in direct mutual funds (zero commission), compare and buy term & health insurance, check home loan and personal loan eligibility instantly. Powered by ET Money and BankBazaar integrations.",
+    "price": "Free to use (commissions may apply for assisted products)",
+    "highlights": [
+      "Zero-commission direct mutual fund investing via SIP",
+      "Instant term life insurance quotes from 15+ insurers",
+      "Health insurance family floater comparison",
+      "Home loan eligibility checker with rate comparison",
+      "Auto-rebalancing and goal-based investing (ET Money Genius)"
+    ],
+    "best_for": ["first-time investors", "insurance seekers", "loan applicants", "SIP investors"],
+    "link": "https://economictimes.indiatimes.com/mf",
+    "badge": null
+  },
+
+  "et_app": {
+    "id": "et_app",
+    "title": "ET App",
+    "category": "digital",
+    "description": "The Economic Times mobile app — your daily financial companion. Get breaking news, personalised feeds, live market data, portfolio tracker, price alerts, and ET Prime stories on the go. Over 10 million active users.",
+    "price": "Free download (ET Prime subscription unlocks all features)",
+    "highlights": [
+      "Personalised news feed based on your interests",
+      "Real-time stock price alerts and watchlists",
+      "Portfolio tracker synced with your demat account",
+      "ET Prime stories accessible on mobile",
+      "Market snapshot widget for your home screen"
+    ],
+    "best_for": ["mobile-first users", "busy professionals", "beginners", "daily readers"],
+    "link": "https://economictimes.indiatimes.com/mobile",
+    "badge": null
+  },
+
+  "et_panache": {
+    "id": "et_panache",
+    "title": "ET Panache",
+    "category": "media",
+    "description": "The lifestyle vertical of Economic Times — covering luxury, travel, gourmet, high fashion, premium cars, and the lives of India's elite. Perfect for HNIs and executives who want to stay on top of the finer things alongside finance.",
+    "price": "Free with ET subscription",
+    "highlights": [
+      "Luxury brand launches and reviews",
+      "Premium travel — private jets, boutique hotels, wellness",
+      "Gourmet food and fine dining guides",
+      "High-end automotive reviews",
+      "India's billionaire lifestyle and CEO profiles"
+    ],
+    "best_for": ["HNIs", "executives", "luxury consumers", "lifestyle readers"],
+    "link": "https://economictimes.indiatimes.com/panache",
+    "badge": null
+  },
+
+  "masterclasses": [
+    {
+      "id": "mc_options_01",
+      "title": "Options & Derivatives Masterclass",
+      "category": "masterclass",
+      "description": "Master the art of options trading with India's NSE-certified derivative traders. Covers Greeks (Delta, Gamma, Theta, Vega), Iron Condor, Straddle, Calendar Spreads, and real-market live strategies. Includes 6 months of post-course support.",
+      "price": "₹4,999",
+      "duration": "12 hours self-paced + live Q&A sessions",
+      "highlights": [
+        "Options Greeks explained with live market examples",
+        "Iron Condor and neutral strategies for sideways markets",
+        "Backtesting frameworks on NSE data",
+        "Risk management and position sizing",
+        "Certificate from ETMasterclass"
+      ],
+      "best_for": ["intermediate traders", "F&O enthusiasts", "advanced investors"],
+      "link": "https://masterclass.economictimes.com/",
+      "badge": "Bestseller"
+    },
+    {
+      "id": "mc_mf_01",
+      "title": "Mutual Funds Masterclass",
+      "category": "masterclass",
+      "description": "Everything you need to build a powerful SIP-based mutual fund portfolio — from choosing the right funds to tax optimization and goal-based investing. Ideal for beginners to intermediate investors who want to stop losing money to commissions.",
+      "price": "₹2,499",
+      "duration": "8 hours self-paced",
+      "highlights": [
+        "SIP math, compounding, and XIRR explained simply",
+        "Direct vs regular fund comparison — save up to 1.5% annually",
+        "Portfolio construction: large cap, mid cap, and debt mix",
+        "ELSS tax-saving fund deep dive",
+        "Rebalancing strategies across market cycles"
+      ],
+      "best_for": ["beginners", "salaried professionals", "tax planners", "parents building kids' corpus"],
+      "link": "https://masterclass.economictimes.com/",
+      "badge": null
+    },
+    {
+      "id": "mc_pe_01",
+      "title": "Private Equity & Venture Capital Masterclass",
+      "category": "masterclass",
+      "description": "A deep dive into the world of private markets — term sheets, cap tables, startup valuation, LP/GP structures, SEBI AIF regulations, and exit strategies. Co-created with SEBI-registered advisors and top VC fund managers.",
+      "price": "₹3,999",
+      "duration": "10 hours self-paced",
+      "highlights": [
+        "How VC funds raise money from LPs — explained simply",
+        "Pre-money vs post-money valuation and dilution",
+        "Term sheet negotiation masterclass",
+        "SEBI AIF Category I, II, III framework",
+        "Case studies: Indian unicorn funding rounds"
+      ],
+      "best_for": ["startup founders", "angel investors", "corporate professionals", "finance students"],
+      "link": "https://masterclass.economictimes.com/",
+      "badge": null
+    },
+    {
+      "id": "mc_tech_01",
+      "title": "Tech & Startup Leadership",
+      "category": "masterclass",
+      "description": "For founders, product managers, and corporate innovation leaders. Covers building scalable products, fundraising from VCs, board management, international expansion, and the playbooks of India's top startup success stories.",
+      "price": "₹3,499",
+      "duration": "9 hours self-paced + 2 live sessions",
+      "highlights": [
+        "Fundraising pitch deck and investor outreach strategy",
+        "Scaling from 0 to 1000 employees — operational lessons",
+        "Board management and investor relations",
+        "India-specific GTM strategies for SaaS and consumer",
+        "Fireside chats with Indian unicorn founders"
+      ],
+      "best_for": ["startup founders", "product managers", "innovation heads", "entrepreneur students"],
+      "link": "https://masterclass.economictimes.com/",
+      "badge": null
+    },
+    {
+      "id": "mc_re_01",
+      "title": "Real Estate Investment Masterclass",
+      "category": "masterclass",
+      "description": "Decode Indian real estate — from luxury flat buying to REIT investing, rental yield calculation, RERA protections, NRI property investment rules, and commercial property strategies. Built with PropTech and RERA experts.",
+      "price": "₹2,999",
+      "duration": "6 hours self-paced",
+      "highlights": [
+        "REITs — how to invest in commercial property for as low as ₹10,000",
+        "Builder track record evaluation and RERA due diligence",
+        "Rental yield vs equity return comparison",
+        "NRI property buying guide and tax implications",
+        "Under-construction vs ready-to-move analysis"
+      ],
+      "best_for": ["home buyers", "NRIs", "real estate investors", "REIT beginners"],
+      "link": "https://masterclass.economictimes.com/",
+      "badge": null
+    },
+    {
+      "id": "mc_crypto_01",
+      "title": "Crypto & Web3 Basics",
+      "category": "masterclass",
+      "description": "A responsible, balanced introduction to cryptocurrency and Web3. Covers Bitcoin, Ethereum, DeFi, NFTs, India's crypto tax rules (30% flat + 1% TDS), and how to size a crypto allocation safely within a balanced portfolio.",
+      "price": "₹1,999",
+      "duration": "5 hours self-paced",
+      "highlights": [
+        "Bitcoin and Ethereum: what actually backs their value",
+        "India crypto tax explained: 30% flat + 1% TDS from 2022",
+        "DeFi protocols — risks and rewards",
+        "How to spot scams and rug pulls",
+        "Safe allocation: how much crypto in your portfolio"
+      ],
+      "best_for": ["crypto curious", "young investors", "tech enthusiasts", "cautious beginners"],
+      "link": "https://masterclass.economictimes.com/",
+      "badge": null
+    }
+  ]
+}

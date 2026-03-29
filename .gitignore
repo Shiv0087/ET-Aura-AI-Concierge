@@ -1,0 +1,10 @@
+.env
+venv/
+__pycache__/
+*.pyc
+voices.txt
+test_tts.py
+test_voices.py
+.venv
+node_modules/
+.DS_Store

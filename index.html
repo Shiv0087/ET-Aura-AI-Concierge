@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ET Aura — Welcome Concierge</title>
+  <meta name="description"
+    content="ET Aura is your AI Welcome Concierge for The Economic Times. Get a personalised ET experience in 3 minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #09090b;
+      --surface: #111113;
+      --card: #16171a;
+      --border: rgba(255, 255, 255, 0.07);
+      --border2: rgba(255, 255, 255, 0.12);
+      --txt: #f4f4f5;
+      --txt2: #a1a1aa;
+      --txt3: #52525b;
+      --red: #e63946;
+      --red-glow: rgba(230, 57, 70, 0.22);
+      --red-sub: rgba(230, 57, 70, 0.09);
+      --blue: #3b82f6;
+      --blue-sub: rgba(59, 130, 246, 0.12);
+      --green: #10b981;
+      --gold: #f59e0b;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+    }
+
+    /* ─── Scrollbar ─── */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #222;
+      border-radius: 4px;
+    }
+
+    /* ================================================================
+       WELCOME SCREEN (full viewport, shown first)
+    ================================================================ */
+    #welcome-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(230, 57, 70, 0.08) 0%, transparent 70%), var(--bg);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    #welcome-screen.hidden {
+      opacity: 0;
+      transform: scale(0.97);
+      pointer-events: none;
+    }
+
+    /* Aura orb */
+    .orb-wrap {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      margin-bottom: 32px;
+    }
+
+    .orb-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(230, 57, 70, 0.3);
+      animation: orb-spin 6s linear infinite;
+    }
+
+    .orb-ring:nth-child(2) {
+      inset: -10px;
+      border-color: rgba(230, 57, 70, 0.15);
+      animation-duration: 9s;
+      animation-direction: reverse;
+    }
+
+    .orb-ring:nth-child(3) {
+      inset: -22px;
+      border-color: rgba(230, 57, 70, 0.07);
+      animation-duration: 14s;
+    }
+
+    @keyframes orb-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .orb-core {
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #e63946, #9b1c28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 30px;
+      color: #fff;
+      box-shadow: 0 0 60px rgba(230, 57, 70, 0.5), inset 0 0 30px rgba(0, 0, 0, 0.3);
+      animation: orb-breathe 4s ease-in-out infinite;
+    }
+
+    @keyframes orb-breathe {
+
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 60px rgba(230, 57, 70, 0.5), inset 0 0 30px rgba(0, 0, 0, 0.3);
+      }
+
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 90px rgba(230, 57, 70, 0.7), inset 0 0 30px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    .welcome-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .welcome-eyebrow::before,
+    .welcome-eyebrow::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(230, 57, 70, 0.25);
+      width: 40px;
+    }
+
+    .welcome-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      color: var(--txt);
+      text-align: center;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .welcome-title span {
+      color: var(--red);
+    }
+
+    .welcome-sub {
+      font-size: 16px;
+      color: var(--txt2);
+      text-align: center;
+      max-width: 420px;
+      line-height: 1.65;
+      font-weight: 300;
+      margin-bottom: 44px;
+    }
+
+    /* Start buttons */
+    .start-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-voice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      background: var(--red);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 32px rgba(230, 57, 70, 0.4);
+      transition: all 0.25s ease;
+    }
+
+    .btn-voice:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(230, 57, 70, 0.55);
+    }
+
+    .btn-voice:active {
+      transform: scale(0.98);
+    }
+
+    .btn-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      background: transparent;
+      color: var(--txt2);
+      font-size: 15px;
+      font-weight: 500;
+      border: 1px solid var(--border2);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-text:hover {
+      background: var(--surface);
+      color: var(--txt);
+      border-color: var(--border2);
+    }
+
+    /* Trust badges */
+    .trust-row {
+      display: flex;
+      gap: 24px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--txt3);
+      font-weight: 500;
+    }
+
+    /* ================================================================
+       MAIN APP (hidden until concierge starts)
+    ================================================================ */
+    #app {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      height: 100dvh;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    #app.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ─────────── LEFT: CHAT PANEL ─────────── */
+    .chat-col {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      height: 100dvh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Ambient top glow */
+    .chat-col::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 180px;
+      background: radial-gradient(ellipse 80% 100% at 50% 0%, var(--red-glow), transparent);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.8s ease;
+    }
+
+    body.is-speaking .chat-col::before {
+      background: radial-gradient(ellipse 80% 100% at 50% 0%, var(--blue-sub), transparent);
+    }
+
+    /* Header */
+    .chat-head {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #e63946, #9b1c28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(230, 57, 70, 0.35);
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      color: var(--txt3);
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .conn-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--txt2);
+    }
+
+    .conn-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--txt3);
+    }
+
+    .conn-dot.live {
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    /* Aura speaking orb (small, in chat) */
+    .aura-orb-sm {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e63946, #9b1c28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 11px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 2px 12px rgba(230, 57, 70, 0.35);
+    }
+
+    .user-orb {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--txt3);
+      font-size: 14px;
+    }
+
+    /* Messages area */
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Message row */
+    .msg-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      animation: msg-slide 0.3s cubic-bezier(0.33, 1.3, 0.67, 1) both;
+    }
+
+    .msg-row.user {
+      flex-direction: row-reverse;
+    }
+
+    @keyframes msg-slide {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .msg-body {
+      max-width: calc(100% - 50px);
+    }
+
+    .msg-meta {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      padding: 0 4px;
+    }
+
+    .msg-row.ai .msg-meta {
+      color: var(--red);
+    }
+
+    .msg-row.user .msg-meta {
+      color: var(--txt3);
+      text-align: right;
+    }
+
+    .msg-bubble {
+      padding: 11px 15px;
+      border-radius: 18px;
+      font-size: 14px;
+      line-height: 1.65;
+      word-break: break-word;
+    }
+
+    .msg-row.ai .msg-bubble {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--txt);
+      border-bottom-left-radius: 5px;
+    }
+
+    .msg-row.user .msg-bubble {
+      background: linear-gradient(135deg, var(--red), #c1121f);
+      color: #fff;
+      border-bottom-right-radius: 5px;
+      box-shadow: 0 4px 14px rgba(230, 57, 70, 0.3);
+    }
+
+    .msg-bubble.interim {
+      opacity: 0.6;
+      font-style: italic;
+    }
+
+    /* Typing dots */
+    .typing-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 2px 0;
+    }
+
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--txt3);
+      animation: td 1.2s infinite;
+    }
+
+    .typing-dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes td {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.4;
+      }
+
+      40% {
+        transform: translateY(-5px);
+        opacity: 1;
+      }
+    }
+
+    /* ─── Status bar ─── */
+    .status-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 16px 6px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .status-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--txt3);
+      transition: all 0.3s;
+    }
+
+    .status-label.red {
+      color: var(--red);
+    }
+
+    .status-label.blue {
+      color: var(--blue);
+    }
+
+    .status-label.green {
+      color: var(--green);
+    }
+
+    .wave-eq {
+      display: none;
+      gap: 2px;
+      align-items: center;
+    }
+
+    .wave-eq.show {
+      display: flex;
+    }
+
+    .wave-eq span {
+      display: block;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--blue);
+      animation: wave-bar 0.7s infinite alternate;
+    }
+
+    .wave-eq span:nth-child(1) {
+      height: 6px;
+      animation-delay: 0s;
+    }
+
+    .wave-eq span:nth-child(2) {
+      height: 14px;
+      animation-delay: 0.1s;
+    }
+
+    .wave-eq span:nth-child(3) {
+      height: 8px;
+      animation-delay: 0.2s;
+    }
+
+    .wave-eq span:nth-child(4) {
+      height: 12px;
+      animation-delay: 0.12s;
+    }
+
+    .wave-eq span:nth-child(5) {
+      height: 5px;
+      animation-delay: 0.05s;
+    }
+
+    @keyframes wave-bar {
+      from {
+        transform: scaleY(0.5);
+        opacity: 0.6;
+      }
+
+      to {
+        transform: scaleY(1.3);
+        opacity: 1;
+      }
+    }
+
+    /* ─── Input zone ─── */
+    .input-zone {
+      position: relative;
+      z-index: 10;
+      padding: 10px 14px 16px;
+      flex-shrink: 0;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 8px 8px 8px 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-box:focus-within {
+      border-color: rgba(230, 57, 70, 0.3);
+      box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.07);
+    }
+
+    .chat-ta {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--txt);
+      font: 14px/1.6 'Inter', sans-serif;
+      resize: none;
+      min-height: 22px;
+      max-height: 110px;
+      overflow-y: auto;
+      padding: 2px 0;
+    }
+
+    .chat-ta::placeholder {
+      color: var(--txt3);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .btn-mic {
+      background: var(--card);
+      border: 1px solid var(--border2);
+      color: var(--txt2);
+    }
+
+    .btn-mic:hover {
+      background: var(--red-sub);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .btn-mic.active {
+      background: var(--red);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.5);
+    }
+
+    .btn-mic.listening {
+      animation: mic-pulse 1.5s infinite;
+    }
+
+    /* Voice Visualizer (Bars) */
+    .mic-viz {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      gap: 3px;
+      align-items: flex-end;
+      height: 30px;
+      padding-bottom: 5px;
+      pointer-events: none;
+    }
+
+    .is-listening .mic-viz {
+      display: flex;
+    }
+
+    .mic-viz span {
+      width: 3px;
+      background: var(--red);
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.1s ease;
+    }
+
+    @keyframes mic-pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.5);
+      }
+
+      70% {
+        box-shadow: 0 0 0 12px rgba(230, 57, 70, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(230, 57, 70, 0);
+      }
+    }
+
+    .btn-send {
+      background: var(--red);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 2px 12px rgba(230, 57, 70, 0.35);
+    }
+
+    .btn-send:hover {
+      transform: scale(1.07);
+      box-shadow: 0 4px 20px rgba(230, 57, 70, 0.5);
+    }
+
+    .btn-send:active {
+      transform: scale(0.97);
+    }
+
+    /* Mute */
+    .mute-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .mute-btn {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--txt3);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mute-btn.show {
+      display: flex;
+    }
+
+    .mute-btn:hover {
+      color: var(--txt2);
+      border-color: var(--border2);
+    }
+
+
+    /* ─────────── RIGHT: DASHBOARD / ONBOARDING PATH ─────────── */
+    .dash-col {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      position: relative;
+    }
+
+    .dash-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px;
+    }
+
+    /* Placeholder before dashboard generated */
+    .dash-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      padding: 40px;
+      gap: 14px;
+    }
+
+    .ph-orb {
+      width: 90px;
+      height: 90px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 8px;
+      animation: ph-float 5s ease-in-out infinite;
+    }
+
+    @keyframes ph-float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .dash-placeholder h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--txt);
+    }
+
+    .dash-placeholder p {
+      font-size: 14px;
+      color: var(--txt2);
+      max-width: 280px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .step-n {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--txt3);
+      flex-shrink: 0;
+    }
+
+    .step p {
+      font-size: 13px;
+      color: var(--txt2);
+      line-height: 1.4;
+    }
+
+    /* ─── Generated dashboard ─── */
+    .dash-generated {
+      display: none;
+    }
+
+    .dash-generated.show {
+      display: block;
+    }
+
+    .dash-hero {
+      margin-bottom: 24px;
+    }
+
+    .dash-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      background: var(--red-sub);
+      border: 1px solid rgba(230, 57, 70, 0.2);
+      border-radius: 20px;
+      padding: 4px 10px;
+      margin-bottom: 14px;
+    }
+
+    .dash-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      color: var(--txt);
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+      margin-bottom: 8px;
+    }
+
+    .dash-title em {
+      font-style: normal;
+      color: var(--red);
+    }
+
+    .dash-summary {
+      font-size: 14px;
+      color: var(--txt2);
+      line-height: 1.6;
+      max-width: 480px;
+    }
+
+    /* Tags */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 18px 0 24px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid transparent;
+    }
+
+    /* Section divider */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-head span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--txt2);
+      white-space: nowrap;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--border), transparent);
+    }
+
+    /* Onboarding path (steps) */
+    .onboard-path {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .path-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      animation: card-in 0.4s cubic-bezier(0.33, 1.3, 0.67, 1) both;
+    }
+
+    .path-step:hover {
+      border-color: var(--border2);
+    }
+
+    .path-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+      color: var(--txt2);
+    }
+
+    .path-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 2px;
+    }
+
+    .path-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--txt);
+      margin-bottom: 3px;
+    }
+
+    .path-desc {
+      font-size: 12px;
+      color: var(--txt2);
+      line-height: 1.5;
+    }
+
+    /* Cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .rec-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.2s;
+      animation: card-in 0.4s cubic-bezier(0.33, 1.3, 0.67, 1) both;
+    }
+
+    .rec-card:hover {
+      border-color: rgba(230, 57, 70, 0.25);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes card-in {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cat-badge {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid currentColor;
+    }
+
+    .cat-badge.subscription,
+    .cat-badge.media {
+      color: var(--gold);
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.2);
+    }
+
+    .cat-badge.masterclass {
+      color: #c084fc;
+      background: rgba(192, 132, 252, 0.08);
+      border-color: rgba(192, 132, 252, 0.2);
+    }
+
+    .cat-badge.tools {
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.08);
+      border-color: rgba(52, 211, 153, 0.2);
+    }
+
+    .cat-badge.event {
+      color: var(--blue);
+      background: rgba(59, 130, 246, 0.08);
+      border-color: rgba(59, 130, 246, 0.2);
+    }
+
+    .cat-badge.financial_services {
+      color: #fb923c;
+      background: rgba(251, 146, 60, 0.08);
+      border-color: rgba(251, 146, 60, 0.2);
+    }
+
+    .cat-badge.digital {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.08);
+      border-color: rgba(56, 189, 248, 0.2);
+    }
+
+    .card-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--txt3);
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+
+    .rec-card:hover .card-icon {
+      background: var(--red-sub);
+      color: var(--red);
+    }
+
+    .card-special {
+      position: absolute;
+      top: -1px;
+      right: -1px;
+      background: var(--red);
+      color: #fff;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      padding: 3px 7px;
+      border-radius: 0 14px 0 8px;
+    }
+
+    .card-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--txt);
+      line-height: 1.3;
+    }
+
+    .rec-card:hover .card-name {
+      color: var(--red);
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--txt2);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+    }
+
+    .card-price {
+      color: var(--txt2);
+      font-family: monospace;
+      background: var(--bg);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .card-cta {
+      color: var(--txt3);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .rec-card:hover .card-cta {
+      color: var(--red);
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 860px) {
+      #app {
+        grid-template-columns: 1fr;
+      }
+
+      .dash-col {
+        display: none;
+      }
+
+      .dash-col.show {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dash-scroll {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================================
+     WELCOME SCREEN
+=================================== -->
+  <div id="welcome-screen">
+    <div class="orb-wrap">
+      <div class="orb-ring"></div>
+      <div class="orb-ring"></div>
+      <div class="orb-ring"></div>
+      <div class="orb-core">ET</div>
+    </div>
+
+    <div class="welcome-eyebrow">ET Aura</div>
+
+    <h1 class="welcome-title">
+      Your personal guide to<br>the <span>Economic Times</span> universe
+    </h1>
+
+    <p class="welcome-sub">
+      I'm Aura — your AI Welcome Concierge. In just 3 minutes, I'll understand your financial goals and create a
+      personalised ET experience made for you.
+    </p>
+
+    <div class="start-buttons">
+      <button class="btn-voice" id="btn-voice-start">
+        <iconify-icon icon="lucide:mic" width="18"></iconify-icon>
+        Start with voice
+      </button>
+      <button class="btn-text" id="btn-text-start">
+        <iconify-icon icon="lucide:message-circle" width="16"></iconify-icon>
+        Chat instead
+      </button>
+    </div>
+
+    <div class="trust-row">
+      <div class="trust-item">
+        <iconify-icon icon="lucide:shield-check" width="13" style="color:#10b981"></iconify-icon>
+        Private conversation
+      </div>
+      <div class="trust-item">
+        <iconify-icon icon="lucide:clock" width="13" style="color:#3b82f6"></iconify-icon>
+        3 minutes or less
+      </div>
+      <div class="trust-item">
+        <iconify-icon icon="lucide:star" width="13" style="color:#f59e0b"></iconify-icon>
+        Curated just for you
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================
+     MAIN APP
+=================================== -->
+  <div id="app">
+
+    <!-- LEFT: CHAT -->
+    <div class="chat-col">
+      <div class="chat-head">
+        <div class="brand">
+          <div class="brand-logo">ET</div>
+          <div>
+            <div class="brand-name">Aura</div>
+            <div class="brand-tag">Welcome Concierge</div>
+          </div>
+        </div>
+
+        <div class="conn-pill">
+          <div class="conn-dot" id="conn-dot"></div>
+          <span id="conn-text">Connecting</span>
+        </div>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="status-bar">
+        <div class="wave-eq" id="wave-eq">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <span class="status-label" id="status-lbl">Ready</span>
+      </div>
+
+      <div class="input-zone">
+        <div class="input-box">
+          <textarea id="chat-ta" class="chat-ta" rows="1" placeholder="Type your message…"></textarea>
+          <div style="display:flex;gap:6px;flex-shrink:0;position:relative;">
+            <div class="mic-viz" id="mic-viz">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <button class="icon-btn btn-mic" id="mic-btn" title="Voice input">
+              <iconify-icon icon="lucide:mic" width="15"></iconify-icon>
+            </button>
+            <button class="icon-btn btn-send" id="send-btn" title="Send">
+              <iconify-icon icon="lucide:arrow-up" width="15"></iconify-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mute-row">
+          <button class="mute-btn" id="mute-btn">
+            <iconify-icon id="mute-on" icon="lucide:volume-2" width="11"></iconify-icon>
+            <iconify-icon id="mute-off" icon="lucide:volume-x" width="11"
+              style="display:none;color:var(--red)"></iconify-icon>
+            <span id="mute-lbl">Mute audio</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: DASHBOARD -->
+    <div class="dash-col" id="dash-col">
+      <div class="dash-scroll">
+
+        <!-- Placeholder -->
+        <div class="dash-placeholder" id="dash-ph">
+          <div class="ph-orb">🏛️</div>
+          <h2>Your ET Onboarding Path</h2>
+          <p>Chat with Aura to reveal a curated learning and investing journey built just for you.</p>
+
+          <div class="steps-list">
+            <div class="step">
+              <div class="step-n">1</div>
+              <p>Tell Aura your financial goals &amp; interests</p>
+            </div>
+            <div class="step">
+              <div class="step-n">2</div>
+              <p>Aura profiles you in under 3 minutes</p>
+            </div>
+            <div class="step">
+              <div class="step-n">3</div>
+              <p>Your tailored ET journey appears here</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generated dashboard -->
+        <div class="dash-generated" id="dash-gen">
+          <div class="dash-hero">
+            <div class="dash-pill">
+              <iconify-icon icon="lucide:target" width="10"></iconify-icon>
+              Your ET Profile
+            </div>
+            <div class="dash-title" id="dash-title">Welcome to your <em>ET Universe.</em></div>
+            <div class="dash-summary" id="dash-summary"></div>
+          </div>
+
+          <div class="tag-row" id="tag-row"></div>
+
+          <!-- Onboarding Path -->
+          <div class="section-head">
+            <span>Your Onboarding Path</span>
+            <div class="section-line"></div>
+          </div>
+
+          <div class="onboard-path" id="onboard-path"></div>
+
+          <!-- Recommended Products -->
+          <div class="section-head" style="margin-top:8px">
+            <span>Recommended For You</span>
+            <div class="section-line"></div>
+          </div>
+
+          <div class="cards-grid" id="cards-grid"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ══════════════════════════════════════════════
+    //  WebSocket
+    // ══════════════════════════════════════════════
+    const wsProto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const socket = new WebSocket(`${wsProto}//${location.host}/ws`);
+
+    // ══════════════════════════════════════════════
+    //  State
+    // ══════════════════════════════════════════════
+    let isMuted = false;
+    let isSpeaking = false;
+    let isRecording = false;
+    let audioQueue = [];
+    let queueRunning = false;
+    let currentAudio = null;
+    let liveBubble = null;   // DOM node for live speech bubble
+
+    // ══════════════════════════════════════════════
+    //  DOM refs
+    // ══════════════════════════════════════════════
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const appShell = document.getElementById('app');
+    const messages = document.getElementById('messages');
+    const chatTa = document.getElementById('chat-ta');
+    const sendBtn = document.getElementById('send-btn');
+    const micBtn = document.getElementById('mic-btn');
+    const muteBtn = document.getElementById('mute-btn');
+    const connDot = document.getElementById('conn-dot');
+    const connTxt = document.getElementById('conn-text');
+    const statusLbl = document.getElementById('status-lbl');
+    const waveEq = document.getElementById('wave-eq');
+    const dashPh = document.getElementById('dash-ph');
+    const dashGen = document.getElementById('dash-gen');
+    const dashTitle = document.getElementById('dash-title');
+    const dashSummary = document.getElementById('dash-summary');
+    const tagRow = document.getElementById('tag-row');
+    const onboardPath = document.getElementById('onboard-path');
+    const cardsGrid = document.getElementById('cards-grid');
+
+    // ══════════════════════════════════════════════
+    //  App start
+    // ══════════════════════════════════════════════
+    function launchApp(withVoice = false) {
+      welcomeScreen.classList.add('hidden');
+      appShell.classList.add('visible');
+      if (withVoice && socket.readyState === WebSocket.OPEN) {
+        setTimeout(() => startListening(), 600);
+      }
+    }
+
+    document.getElementById('btn-voice-start').onclick = () => launchApp(true);
+    document.getElementById('btn-text-start').onclick = () => launchApp(false);
+
+    // ══════════════════════════════════════════════
+    //  WebSocket handlers
+    // ══════════════════════════════════════════════
+    socket.onopen = () => {
+      connDot.classList.add('live');
+      connTxt.textContent = 'Connected';
+      socket.send(JSON.stringify({ type: 'start' }));
+    };
+
+    socket.onclose = () => {
+      connDot.classList.remove('live');
+      connTxt.textContent = 'Offline';
+      setTimeout(() => location.reload(), 3000);
+    };
+
+    socket.onerror = (e) => console.error('[WS error]', e);
+
+    socket.onmessage = (event) => {
+      const msg = JSON.parse(event.data);
+
+      if (msg.type === 'audioStream') {
+        if (!isMuted) {
+          audioQueue.push(msg.data);
+          if (!queueRunning) playAudio();
+        }
+
+      } else if (msg.type === 'transcript') {
+        removeTyping();
+        appendMsg(msg.text, 'ai');
+        setSpeaking(true);
+        // speaking state is driven by audio; fall back after text-length heuristic
+        setTimeout(() => {
+          if (!queueRunning) setSpeaking(false);
+        }, Math.max(3000, msg.text.length * 60));
+
+      } else if (msg.type === 'renderDashboard') {
+        buildDashboard(msg.data);
+      }
+    };
+
+    // ══════════════════════════════════════════════
+    //  Message helpers
+    // ══════════════════════════════════════════════
+    function appendMsg(text, role) {
+      if (!text?.trim()) return;
+      const isUser = role === 'user';
+
+      const row = document.createElement('div');
+      row.className = `msg-row ${isUser ? 'user' : 'ai'}`;
+
+      const orb = document.createElement('div');
+      orb.className = isUser ? 'user-orb' : 'aura-orb-sm';
+      orb.innerHTML = isUser
+        ? '<iconify-icon icon="lucide:user" width="14"></iconify-icon>'
+        : 'ET';
+
+      const body = document.createElement('div');
+      body.className = 'msg-body';
+
+      const meta = document.createElement('div');
+      meta.className = 'msg-meta';
+      meta.textContent = isUser ? 'You' : 'Aura';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble';
+      bubble.textContent = text;
+
+      body.appendChild(meta);
+      body.appendChild(bubble);
+      row.appendChild(orb);
+      row.appendChild(body);
+      messages.appendChild(row);
+      scrollDown();
+      return row;
+    }
+
+    function showTyping() {
+      removeTyping();
+      const row = document.createElement('div');
+      row.className = 'msg-row ai'; row.id = 'typing-row';
+
+      const orb = document.createElement('div');
+      orb.className = 'aura-orb-sm'; orb.innerHTML = 'ET';
+
+      const body = document.createElement('div'); body.className = 'msg-body';
+      const meta = document.createElement('div'); meta.className = 'msg-meta'; meta.textContent = 'Aura';
+      const bub = document.createElement('div'); bub.className = 'msg-bubble';
+      bub.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+
+      body.appendChild(meta); body.appendChild(bub);
+      row.appendChild(orb); row.appendChild(body);
+      messages.appendChild(row); scrollDown();
+    }
+
+    function removeTyping() {
+      document.getElementById('typing-row')?.remove();
+    }
+
+    // Live user speech bubble
+    function getOrCreateLiveBubble() {
+      if (liveBubble) return liveBubble;
+      const row = document.createElement('div');
+      row.className = 'msg-row user'; row.id = 'live-row';
+
+      const orb = document.createElement('div');
+      orb.className = 'user-orb';
+      orb.innerHTML = '<iconify-icon icon="lucide:user" width="14"></iconify-icon>';
+
+      const body = document.createElement('div'); body.className = 'msg-body';
+      const meta = document.createElement('div'); meta.className = 'msg-meta'; meta.textContent = 'You';
+      const bub = document.createElement('div'); bub.className = 'msg-bubble interim'; bub.id = 'live-bub';
+      bub.textContent = '…';
+
+      body.appendChild(meta); body.appendChild(bub);
+      row.appendChild(orb); row.appendChild(body);
+      messages.appendChild(row); scrollDown();
+      liveBubble = row;
+      return row;
+    }
+
+    function updateLiveBubble(text) {
+      const bub = document.getElementById('live-bub');
+      if (bub) { bub.textContent = text; bub.classList.remove('interim'); }
+      scrollDown();
+    }
+
+    function clearLiveBubble() {
+      document.getElementById('live-row')?.remove();
+      liveBubble = null;
+    }
+
+    function scrollDown() {
+      messages.scrollTo({ top: messages.scrollHeight, behavior: 'smooth' });
+    }
+
+    // ══════════════════════════════════════════════
+    //  Status
+    // ══════════════════════════════════════════════
+    function setStatus(state) {
+      waveEq.classList.remove('show');
+      micBtn.classList.remove('listening');
+      statusLbl.className = 'status-label';
+      switch (state) {
+        case 'listening': statusLbl.textContent = '● Listening…'; statusLbl.classList.add('red'); micBtn.classList.add('listening'); break;
+        case 'thinking': statusLbl.textContent = 'Thinking…'; break;
+        case 'speaking': statusLbl.textContent = 'Aura is speaking'; statusLbl.classList.add('blue'); waveEq.classList.add('show'); break;
+        case 'error': statusLbl.textContent = 'Mic Error / Blocked'; statusLbl.classList.add('red'); break;
+        default: statusLbl.textContent = 'Ready'; break;
+      }
+    }
+
+    function setSpeaking(on) {
+      isSpeaking = on;
+      document.body.classList.toggle('is-speaking', on);
+      if (on) { setStatus('speaking'); muteBtn.classList.add('show'); }
+      else { setStatus(isRecording ? 'listening' : 'idle'); }
+    }
+
+    /**
+     * Interrupts Aura's speech immediately
+     */
+    function stopTalking() {
+      console.log('[Audio] Interrupting playback');
+      audioQueue = []; // Clear pending audio
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.src = '';
+      }
+      queueRunning = false;
+      setSpeaking(false);
+    }
+
+    // ══════════════════════════════════════════════
+    //  Audio (MP3 via new Audio())
+    // ══════════════════════════════════════════════
+    async function playAudio() {
+      if (queueRunning || audioQueue.length === 0) return;
+      queueRunning = true;
+      setSpeaking(true);
+
+      while (audioQueue.length > 0) {
+        const b64 = audioQueue.shift();
+        await new Promise((res) => {
+          const a = new Audio('data:audio/mpeg;base64,' + b64);
+          currentAudio = a;
+          a.onended = res;
+          a.onerror = (e) => { console.error('[Audio error]', e); res(); };
+          a.play().catch((e) => { console.warn('[Audio play blocked]', e); res(); });
+        });
+      }
+
+      currentAudio = null;
+      queueRunning = false;
+      setSpeaking(false);
+    }
+
+    // ══════════════════════════════════════════════
+    //  Text input
+    // ══════════════════════════════════════════════
+    function sendText() {
+      const text = chatTa.value.trim();
+      const liveText = document.getElementById('live-bub')?.textContent || '';
+      const finalInput = text || (isRecording ? liveText : '');
+
+      if (!finalInput || finalInput === '…' || socket.readyState !== WebSocket.OPEN) return;
+
+      if (isRecording) stopListening();
+      stopTalking(); // KILL TTS of previous message
+      clearLiveBubble();
+      appendMsg(finalInput, 'user');
+      chatTa.value = '';
+      chatTa.style.height = 'auto';
+      socket.send(JSON.stringify({ type: 'textInput', text: finalInput }));
+      showTyping();
+      setStatus('thinking');
+    }
+
+    sendBtn.onclick = sendText;
+
+    chatTa.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendText(); }
+    });
+
+    chatTa.addEventListener('input', function () {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 110) + 'px';
+    });
+
+    // ══════════════════════════════════════════════
+    //  Speech recognition
+    // ══════════════════════════════════════════════
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let silenceTimer = null;
+    let fullTranscript = '';
+
+    if (SR) {
+      recognition = new SR();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.lang = 'en-IN';
+
+      recognition.onresult = (e) => {
+        let interim = '';
+
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const transcript = e.results[i][0].transcript;
+          if (e.results[i].isFinal) {
+            fullTranscript += ' ' + transcript;
+            console.log('[STT] Finalized fragment:', transcript);
+          } else {
+            interim += transcript;
+          }
+        }
+
+        const displaySpeech = (fullTranscript + ' ' + interim).trim();
+        if (displaySpeech) {
+          console.log('[STT] Live transcript:', displaySpeech);
+          getOrCreateLiveBubble();
+          updateLiveBubble(displaySpeech);
+        }
+
+        // Debounce send: wait for a pause in speech before sending to server
+        if (silenceTimer) clearTimeout(silenceTimer);
+        silenceTimer = setTimeout(() => {
+          const textToSubmit = fullTranscript.trim();
+          if (textToSubmit && socket.readyState === WebSocket.OPEN && isRecording) {
+            console.log('[STT] Auto-submitting:', textToSubmit);
+            socket.send(JSON.stringify({ type: 'textInput', text: textToSubmit }));
+            showTyping();
+            setStatus('thinking');
+            fullTranscript = ''; // NOW we clear it
+            liveBubble = null;
+          }
+        }, 850); 
+      };
+
+      recognition.onerror = (e) => {
+        console.error('[Speech error]', e.error);
+        if (e.error === 'not-allowed') {
+          alert('Microphone access denied. Please allow mic in settings.');
+          setStatus('error');
+          stopListening();
+        } else if (e.error === 'network') {
+          console.warn('Network error in STT — likely okay to ignore.');
+        }
+      };
+
+      recognition.onend = () => {
+        if (isRecording) {
+          try { recognition.start(); } catch (_) { }
+        }
+      };
+    }
+
+    micBtn.onclick = () => { isRecording ? stopListening() : startListening(); };
+
+    function startListening() {
+      if (isRecording) return;
+      stopTalking(); 
+      isRecording = true;
+      fullTranscript = '';
+      micBtn.classList.add('active');
+      micBtn.innerHTML = '<iconify-icon icon="lucide:square" width="13"></iconify-icon>';
+      document.body.classList.add('is-listening');
+      setStatus('listening');
+      chatTa.placeholder = 'Listening… speak now';
+      liveBubble = null;
+      
+      if (recognition) {
+        console.log('[STT] Starting Speech Recognition service...');
+        try {
+          // KEY FIX: Start recognition FIRST
+          recognition.start();
+          
+          // Delay visualizer slightly to avoid mic-lock conflict on some devices
+          setTimeout(() => {
+            if (isRecording) setupVisualizer(); 
+          }, 800);
+          
+        } catch (err) {
+          console.error('[STT] Critical start error:', err);
+          setStatus('error');
+        }
+      } else {
+        alert('Speech recognition not supported in this browser. Please use Chrome.');
+      }
+    }
+
+    function stopListening() {
+      isRecording = false;
+      micBtn.classList.remove('active');
+      micBtn.innerHTML = '<iconify-icon icon="lucide:mic" width="15"></iconify-icon>';
+      document.body.classList.remove('is-listening');
+      chatTa.placeholder = 'Type your message…';
+      if (recognition) { try { recognition.stop(); } catch (_) { } }
+      if (!isSpeaking) setStatus('idle');
+      stopVisualizer();
+    }
+
+    // ══════════════════════════════════════════════
+    //  Mute
+    // ══════════════════════════════════════════════
+    muteBtn.onclick = () => {
+      isMuted = !isMuted;
+      document.getElementById('mute-on').style.display = isMuted ? 'none' : '';
+      document.getElementById('mute-off').style.display = isMuted ? '' : 'none';
+      document.getElementById('mute-lbl').textContent = isMuted ? 'Unmute audio' : 'Mute audio';
+      if (isMuted && currentAudio) { currentAudio.pause(); currentAudio.src = ''; audioQueue.length = 0; setSpeaking(false); }
+    };
+
+    // ══════════════════════════════════════════════
+    //  Voice Visualizer (Web Audio API)
+    // ══════════════════════════════════════════════
+    let audioStream = null;
+    let audioContext = null;
+    let analyser = null;
+    let dataArray = null;
+    let visualizerFrame = null;
+
+    async function setupVisualizer() {
+      try {
+        if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioContext.state === 'suspended') await audioContext.resume();
+
+        audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const source = audioContext.createMediaStreamSource(audioStream);
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 32;
+        source.connect(analyser);
+
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+        const bars = document.querySelectorAll('#mic-viz span');
+
+        function draw() {
+          if (!isRecording) return;
+          visualizerFrame = requestAnimationFrame(draw);
+          analyser.getByteFrequencyData(dataArray);
+
+          bars.forEach((bar, i) => {
+            // Focus on voice range (roughly 0-8 in a 16-bin FFT)
+            const val = dataArray[i % 8] || 0;
+            const h = Math.max(4, (val / 255) * 35);
+            bar.style.height = h + 'px';
+            bar.style.opacity = 0.4 + (val / 255) * 0.6;
+          });
+        }
+        draw();
+      } catch (err) {
+        console.warn('[Visualizer error]', err);
+      }
+    }
+
+    function stopVisualizer() {
+      if (visualizerFrame) cancelAnimationFrame(visualizerFrame);
+      if (audioStream) {
+        audioStream.getTracks().forEach(t => t.stop());
+        audioStream = null;
+      }
+    }
+
+    /**
+     * Helper to show dashboard
+     */
+    function buildDashboard({ profile, recommendations, kb }) {
+      // Swap placeholder
+      dashPh.style.display = 'none';
+      dashGen.classList.add('show');
+
+      // Title
+      if (profile.name) {
+        dashTitle.innerHTML = `Welcome, <em>${profile.name}.</em> Your ET Universe.`;
+      }
+      if (profile.summary) dashSummary.textContent = profile.summary;
+
+      // Tags
+      tagRow.innerHTML = '';
+      const addTag = (txt, style) => {
+        const s = document.createElement('span');
+        s.className = 'tag'; s.style.cssText = style; s.textContent = txt;
+        tagRow.appendChild(s);
+      };
+      if (profile.experience_level) addTag(profile.experience_level, 'background:var(--card);color:var(--txt2);border-color:var(--border)');
+      if (profile.primary_goal) addTag(profile.primary_goal, 'background:var(--red-sub);color:var(--red);border-color:rgba(230,57,70,0.3)');
+      if (profile.user_type) addTag(profile.user_type, 'background:rgba(147,51,234,0.08);color:#c084fc;border-color:rgba(192,132,252,0.25)');
+      (profile.interests || []).forEach(i => addTag(i, 'background:rgba(59,130,246,0.08);color:#60a5fa;border-color:rgba(96,165,250,0.25)'));
+
+      // ─── Build Onboarding Path (first 3 recs become path steps) ───
+      const items = flattenKB(kb);
+      const ICONS = {
+        subscription: '📰', masterclass: '🎓', event: '🏛️',
+        tools: '📈', financial_services: '💼', digital: '📱', media: '📺'
+      };
+      const PATH_LABELS = [
+        'Start here today',
+        'Within your first week',
+        'Within your first month'
+      ];
+
+      onboardPath.innerHTML = '';
+      recommendations.slice(0, 3).forEach((id, idx) => {
+        const item = items[id]; if (!item) return;
+        const cat = item.category || 'tools';
+
+        const div = document.createElement('div');
+        div.className = 'path-step';
+        div.style.animationDelay = `${idx * 100}ms`;
+        div.innerHTML = `
+        <div class="path-icon">${ICONS[cat] || '📌'}</div>
+        <div>
+          <div class="path-num">Step ${idx + 1} — ${PATH_LABELS[idx] || ''}</div>
+          <div class="path-title">${item.title}</div>
+          <div class="path-desc">${item.description.slice(0, 120)}…</div>
+        </div>
+      `;
+        onboardPath.appendChild(div);
+      });
+
+      // ─── All recommendation cards ───
+      cardsGrid.innerHTML = '';
+      recommendations.forEach((id, idx) => {
+        const item = items[id]; if (!item) return;
+        const cat = item.category || 'tools';
+        const icon = cat === 'masterclass' ? 'lucide:graduation-cap'
+          : cat === 'event' ? 'lucide:calendar'
+            : cat === 'media' || cat === 'digital' ? 'lucide:smartphone'
+              : 'lucide:arrow-up-right';
+
+        const a = document.createElement('a');
+        a.href = item.link || '#'; a.target = '_blank'; a.rel = 'noopener';
+        a.className = 'rec-card';
+        a.style.animationDelay = `${idx * 80}ms`;
+        a.innerHTML = `
+        ${item.badge ? `<div class="card-special">${item.badge}</div>` : ''}
+        <div class="card-top">
+          <span class="cat-badge ${cat}">${cat.replace('_', ' ')}</span>
+          <div class="card-icon"><iconify-icon icon="${icon}" width="13"></iconify-icon></div>
+        </div>
+        <div class="card-name">${item.title}</div>
+        <div class="card-desc">${item.description}</div>
+        <div class="card-foot">
+          ${item.price ? `<span class="card-price">${item.price}</span>` : '<span></span>'}
+          <span class="card-cta">Explore <iconify-icon icon="lucide:arrow-right" width="11"></iconify-icon></span>
+        </div>
+      `;
+        cardsGrid.appendChild(a);
+      });
+
+      setStatus('idle');
+      if (isRecording) stopListening();
+    }
+
+    function flattenKB(kb) {
+      const out = {};
+      Object.entries(kb).forEach(([k, v]) => { if (!Array.isArray(v)) out[k] = v; });
+      (kb.masterclasses || []).forEach(mc => { out[mc.id] = mc; });
+      return out;
+    }
+  </script>
+</body>
+
+</html>
