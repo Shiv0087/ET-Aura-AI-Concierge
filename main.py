@@ -116,7 +116,6 @@ async def websocket_endpoint(websocket: WebSocket):
 
     # ElevenLabs — MP3 format (browser-native, no PCM decoder needed)
     VOICE_ID  = "Xb7hH8MSUJpSbSDYk0k2"  # Alice (premade) - works on free tier
-    # FIX: use mp3_44100_64 — browsers play mp3 natively via <audio>
     ELEVEN_URL = (
         f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}"
         "?output_format=mp3_44100_64"
@@ -268,7 +267,6 @@ In a warm 2-3 minute conversation, profile the user, then generate their persona
 
     # -----------------------------------------------------------------------
     # TTS — collect full MP3 bytes, send once as base64
-    # Browser plays: new Audio("data:audio/mp3;base64," + data)
     # -----------------------------------------------------------------------
     async def speak_text(text: str):
         if not ELEVENLABS_API_KEY or not text.strip():
@@ -314,89 +312,115 @@ In a warm 2-3 minute conversation, profile the user, then generate their persona
             import traceback; traceback.print_exc()
 
     # -----------------------------------------------------------------------
-    # LLM response handler
+    # LLM response handler (bounded tool-call loop to avoid runaway recursion)
     # -----------------------------------------------------------------------
+    MAX_TOOL_ROUNDS = 5
+
     async def process_llm():
         try:
-            print(f"[LLM] Sending {len(messages)} message(s) to {MODEL}")
-            response = await or_client.chat.completions.create(
-                model=MODEL,
-                messages=messages,
-                tools=tools,
-                tool_choice="auto"
-            )
+            rounds = 0
 
-            rm = response.choices[0].message
-            print(f"[LLM] finish_reason={response.choices[0].finish_reason}")
+            while True:
+                rounds += 1
+                if rounds > MAX_TOOL_ROUNDS:
+                    msg_text = (
+                        "I'm having trouble completing that right now. "
+                        "Could you rephrase or try again?"
+                    )
+                    print(f"[LLM] Max tool rounds exceeded ({MAX_TOOL_ROUNDS}). Stopping.")
+                    messages.append({"role": "assistant", "content": msg_text})
+                    await websocket.send_json({"type": "transcript", "text": msg_text, "role": "model"})
+                    await speak_text(msg_text)
+                    return
 
-            # Build assistant message for history
-            asst_msg: dict = {"role": "assistant"}
-            if rm.content:
-                asst_msg["content"] = rm.content
-            if rm.tool_calls:
-                asst_msg["tool_calls"] = [
-                    {
-                        "id": tc.id,
-                        "type": "function",
-                        "function": {"name": tc.function.name, "arguments": tc.function.arguments}
-                    }
-                    for tc in rm.tool_calls
-                ]
-            messages.append(asst_msg)
+                print(f"[LLM] Sending {len(messages)} message(s) to {MODEL} (round {rounds}/{MAX_TOOL_ROUNDS})")
+                response = await or_client.chat.completions.create(
+                    model=MODEL,
+                    messages=messages,
+                    tools=tools,
+                    tool_choice="auto",
+                )
 
-            # Send text + TTS (AWAITED so errors surface)
-            if rm.content:
-                print(f"[LLM] Text: {rm.content[:80]}...")
-                await websocket.send_json({"type": "transcript", "text": rm.content, "role": "model"})
-                await speak_text(rm.content)   # blocking — so we see errors
-            elif not rm.tool_calls:
-                # Model returned nothing — add a safe fallback
-                fallback = "Let me look into that for you."
-                messages.append({"role": "assistant", "content": fallback})
-                await websocket.send_json({"type": "transcript", "text": fallback, "role": "model"})
-                await speak_text(fallback)
+                rm = response.choices[0].message
+                print(f"[LLM] finish_reason={response.choices[0].finish_reason}")
 
-            # Execute tool calls
-            if rm.tool_calls:
-                for tc in rm.tool_calls:
-                    fn   = tc.function.name
-                    args = json.loads(tc.function.arguments)
-                    print(f"[Tool] {fn}({list(args.keys())})")
+                # Build assistant message for history
+                asst_msg: dict = {"role": "assistant"}
+                if rm.content:
+                    asst_msg["content"] = rm.content
+                if rm.tool_calls:
+                    asst_msg["tool_calls"] = [
+                        {
+                            "id": tc.id,
+                            "type": "function",
+                            "function": {"name": tc.function.name, "arguments": tc.function.arguments},
+                        }
+                        for tc in rm.tool_calls
+                    ]
+                messages.append(asst_msg)
 
-                    result_str = ""
+                # Send text + TTS
+                if rm.content:
+                    print(f"[LLM] Text: {rm.content[:80]}...")
+                    await websocket.send_json({"type": "transcript", "text": rm.content, "role": "model"})
+                    await speak_text(rm.content)
+                elif not rm.tool_calls:
+                    # Model returned nothing — safe fallback
+                    fallback = "Let me look into that for you."
+                    messages.append({"role": "assistant", "content": fallback})
+                    await websocket.send_json({"type": "transcript", "text": fallback, "role": "model"})
+                    await speak_text(fallback)
+                    return
 
-                    if fn == "search_et_ecosystem":
-                        result_str = search_et_ecosystem(args.get("query", ""))
+                # Execute tool calls (if any), then loop again to re-call the model
+                if rm.tool_calls:
+                    for tc in rm.tool_calls:
+                        fn   = tc.function.name
+                        args = json.loads(tc.function.arguments)
+                        print(f"[Tool] {fn}({list(args.keys())})")
 
-                    elif fn == "generate_custom_dashboard":
-                        profile = args.get("user_profile", {})
-                        recs    = args.get("recommendations", [])
+                        result_str = ""
 
-                        if profile.get("interests"):
-                            persistent_memory[user_id]["interests"] = profile["interests"]
-                        if profile.get("name"):
-                            persistent_memory[user_id]["name"] = profile["name"]
+                        if fn == "search_et_ecosystem":
+                            result_str = search_et_ecosystem(args.get("query", ""))
 
-                        result_str = generate_custom_dashboard(profile, recs)
+                        elif fn == "generate_custom_dashboard":
+                            profile = args.get("user_profile", {})
+                            recs    = args.get("recommendations", [])
 
-                        await websocket.send_json({
-                            "type": "renderDashboard",
-                            "data": {"profile": profile, "recommendations": recs, "kb": kb_data}
-                        })
+                            if profile.get("interests"):
+                                persistent_memory[user_id]["interests"] = profile["interests"]
+                            if profile.get("name"):
+                                persistent_memory[user_id]["name"] = profile["name"]
 
-                    messages.append({
-                        "role": "tool",
-                        "tool_call_id": tc.id,
-                        "name": fn,
-                        "content": result_str,
-                    })
+                            result_str = generate_custom_dashboard(profile, recs)
 
-                # Re-call after tool results
-                await process_llm()
+                            await websocket.send_json(
+                                {
+                                    "type": "renderDashboard",
+                                    "data": {"profile": profile, "recommendations": recs, "kb": kb_data},
+                                }
+                            )
+
+                        messages.append(
+                            {
+                                "role": "tool",
+                                "tool_call_id": tc.id,
+                                "name": fn,
+                                "content": result_str,
+                            }
+                        )
+
+                    # Continue the while-loop to call the model again with tool outputs
+                    continue
+
+                # No tool calls → done for this user turn
+                return
 
         except Exception as e:
             print(f"[LLM] Exception: {e}")
-            import traceback; traceback.print_exc()
+            import traceback
+            traceback.print_exc()
 
     # -----------------------------------------------------------------------
     # Main loop
@@ -428,6 +452,5 @@ In a warm 2-3 minute conversation, profile the user, then generate their persona
 
 if __name__ == "__main__":
     import uvicorn
-    # Important for deployment: bind to PORT env var
     port = int(os.environ.get("PORT", 8000))
     uvicorn.run("main:app", host="0.0.0.0", port=port, reload=False)
